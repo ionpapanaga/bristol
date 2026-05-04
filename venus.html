@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Explore Venus — the hottest planet with a thick atmosphere and extreme conditions." />
+  <title>Venus | Bristol Planetarium</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root {
+      --venus-yellow:#e6c36a;
+      --venus-orange:#d89c3d;
+      --venus-dark:#8a5c1a;
+    }
+
+    .planet-hero {
+      background: radial-gradient(ellipse at 60% 40%,
+        rgba(230,195,106,0.2) 0%,
+        rgba(91,45,142,0.1) 50%,
+        transparent 75%);
+    }
+
+    .venus-vis {
+      position:absolute;
+      right:6%;
+      top:50%;
+      transform:translateY(-50%);
+      width:clamp(220px,35vw,420px);
+      animation:float 6s ease-in-out infinite;
+      pointer-events:none;
+    }
+
+    .exp-card {
+      background: linear-gradient(135deg, rgba(26,10,53,0.7), rgba(13,6,32,0.9));
+      border: 1px solid rgba(91,45,142,0.3);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .exp-year {
+      color: var(--venus-orange);
+      font-family: var(--font-display);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="star-field"></div>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="10" fill="url(#pnV)"/>
+        <ellipse cx="20" cy="20" rx="19" ry="5"
+          stroke="#9b59b6" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <defs>
+          <radialGradient id="pnV">
+            <stop offset="0%" stop-color="#c39bd3"/>
+            <stop offset="60%" stop-color="#5b2d8e"/>
+            <stop offset="100%" stop-color="#1a0a35"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="nav-logo-text">Bristol<span>Planetarium</span></div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="solar-system.html">Solar System</a></li>
+    <li><a href="saturn.html">Saturn</a></li>
+    <li><a href="mars.html">Mars</a></li>
+    <li><a href="mercury.html">Mercury</a></li>
+    <li><a href="earth.html">Earth</a></li>
+    <li><a href="jupiter.html">Jupiter</a></li>
+    <li><a href="venus.html">Venus</a></li>
+    <li><a href="about.html">About Us</a></li>
+  </ul>
+
+  <button class="nav-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<main class="page-wrapper">
+
+<!-- HERO -->
+<header class="planet-hero">
+
+<svg class="venus-vis" viewBox="0 0 380 380">
+  <circle cx="190" cy="190" r="160" fill="url(#venusGrad)"/>
+  <ellipse cx="190" cy="160" rx="150" ry="18" fill="rgba(255,255,255,0.2)"/>
+  <ellipse cx="190" cy="210" rx="150" ry="14" fill="rgba(200,150,80,0.25)"/>
+  <defs>
+    <radialGradient id="venusGrad">
+      <stop offset="0%" stop-color="#e6c36a"/>
+      <stop offset="60%" stop-color="#d89c3d"/>
+      <stop offset="100%" stop-color="#8a5c1a"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div style="max-width:600px;">
+  <p class="hero-eyebrow">Planet 02 · Rocky · Hottest Planet</p>
+  <h1 class="hero-title">Venus</h1>
+  <p class="hero-subtitle">
+    A world of crushing pressure and extreme heat — often called Earth's evil twin.
+  </p>
+
+  <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+    <span class="tag">Rocky Planet</span>
+    <span class="tag">0 Moons</span>
+    <span class="tag">Hottest Planet</span>
+    <span class="tag">Thick Atmosphere</span>
+  </div>
+</div>
+
+</header>
+
+<!-- FACTS -->
+<section class="section">
+<div class="two-col">
+
+<div>
+<p class="section-eyebrow">At a Glance</p>
+<h2 class="section-title">Venus <span class="accent">Facts</span></h2>
+
+<p style="color:var(--comet); line-height:1.9;">
+Venus is the hottest planet in the Solar System due to a runaway greenhouse effect.
+Its thick carbon dioxide atmosphere traps heat, creating surface temperatures hot enough to melt lead.
+</p>
+
+<div class="highlight-box">
+<table class="data-table">
+<tr><td>Distance</td><td>108 million km</td></tr>
+<tr><td>Diameter</td><td>12,104 km</td></tr>
+<tr><td>Gravity</td><td>8.87 m/s²</td></tr>
+<tr><td>Day</td><td>243 Earth days</td></tr>
+<tr><td>Year</td><td>225 days</td></tr>
+<tr><td>Atmosphere</td><td>CO₂ 96%</td></tr>
+<tr><td>Temperature</td><td>465°C</td></tr>
+<tr><td>Moons</td><td>0</td></tr>
+</table>
+</div>
+</div>
+
+<figure class="planet-figure">
+<img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg">
+<figcaption>Venus hidden beneath thick clouds</figcaption>
+</figure>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Venus <span class="accent">Features</span></h2>
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<p class="feature-icon">🔥</p>
+<p class="feature-name">Extreme Heat</p>
+<p class="feature-desc">Hotter than Mercury despite being farther from the Sun.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">☁️</p>
+<p class="feature-name">Thick Clouds</p>
+<p class="feature-desc">Sulfuric acid clouds cover the entire planet.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">🌋</p>
+<p class="feature-name">Volcanoes</p>
+<p class="feature-desc">Thousands of volcanoes cover the surface.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">🔄</p>
+<p class="feature-name">Retrograde Rotation</p>
+<p class="feature-desc">Venus spins backwards compared to most planets.</p>
+</div>
+
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Exploring <span class="accent">Venus</span></h2>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="exp-card">
+<h3>Venera Missions</h3>
+<p>First successful landings on Venus.</p>
+</div>
+<div class="timeline-date"><span class="exp-year">1960s–70s</span></div>
+</div>
+
+<div class="timeline-item">
+<div class="exp-card">
+<h3>Magellan</h3>
+<p>Mapped Venus surface using radar.</p>
+</div>
+<div class="timeline-date"><span class="exp-year">1990</span></div>
+</div>
+
+<div class="timeline-item">
+<div class="exp-card">
+<h3>Future Missions</h3>
+<p>NASA planning new Venus missions.</p>
+</div>
+<div class="timeline-date"><span class="exp-year">2030s</span></div>
+</div>
+
+</div>
+</section>
+
+<!-- VIDEO -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Venus Exploration</h2>
+</div>
+
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/AIlOpMfl6Wg?si=i_jNRYlF-TRloP_p"></iframe>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Venus Quiz</h2>
+</div>
+
+<div class="quiz-box">
+<p class="quiz-question">
+🔥 Why is Venus the hottest planet?
+</p>
+
+<div class="quiz-options">
+<button class="quiz-btn" data-answer="correct">Greenhouse effect</button>
+<button class="quiz-btn" data-answer="wrong">Closer to Sun</button>
+<button class="quiz-btn" data-answer="wrong">More volcanoes</button>
+</div>
+
+<div class="quiz-feedback"
+data-correct="Correct! Thick CO₂ traps heat."
+data-wrong="Incorrect — it’s due to greenhouse effect.">
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="footer-grid">
+<div>
+<p class="nav-logo-text">Bristol Planetarium</p>
+<p class="footer-tagline">Exploring the universe since 1992</p>
+</div>
+
+<div>
+<p class="footer-heading">Explore</p>
+<ul class="footer-links">
+<li><a href="solar-system.html">Solar System</a></li>
+<li><a href="mars.html">Mars</a></li>
+<li><a href="saturn.html">Saturn</a></li>
+</ul>
+</div>
+
+<div>
+<p class="footer-heading">Visit</p>
+<ul class="footer-links">
+<li><a href="about.html">About Us</a></li>
+</ul>
+</div>
+</div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

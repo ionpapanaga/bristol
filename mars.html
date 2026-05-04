@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Mars — the Red Planet. Facts, photos, exploration timeline and a quiz. From Bristol Planetarium." />
+  <title>Mars | Bristol Planetarium</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ── Mars red-orange accent ── */
+    :root {
+      --mars-red:    #c1440e;
+      --mars-orange: #e07040;
+      --mars-pale:   #f4a07a;
+    }
+
+    .planet-hero {
+      background: radial-gradient(ellipse at 65% 40%,
+        rgba(193,68,14,0.12) 0%,
+        rgba(91,45,142,0.1) 50%,
+        transparent 75%);
+    }
+
+    /* Mars SVG badge */
+    .mars-badge {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(180px, 30vw, 380px);
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Exploration timeline */
+    .exp-card {
+      background: linear-gradient(135deg, rgba(26,10,53,0.7) 0%, rgba(13,6,32,0.9) 100%);
+      border: 1px solid rgba(91,45,142,0.3);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+    }
+    .exp-card h3 { font-family: var(--font-display); font-size: 0.9rem; color: var(--white); margin-bottom: 0.3rem; }
+    .exp-card p  { font-size: 0.82rem; color: var(--comet); line-height: 1.6; }
+    .exp-year {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      color: var(--mars-orange);
+      letter-spacing: 0.1em;
+    }
+
+    /* Mars surface features grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: rgba(26,10,53,0.6);
+      border: 1px solid rgba(91,45,142,0.25);
+      border-radius: 14px;
+      padding: 1.5rem;
+      border-top: 3px solid var(--mars-red);
+    }
+    .feature-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .feature-name { font-family: var(--font-display); font-size: 0.85rem; color: var(--white); margin-bottom: 0.5rem; }
+    .feature-desc { font-size: 0.82rem; color: var(--comet); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <div class="star-field" aria-hidden="true"></div>
+
+  <!-- ════ NAV ════ -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <a class="nav-logo" href="index.html" aria-label="Bristol Planetarium home">
+      <div class="nav-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="10" fill="url(#pn4)"/>
+          <ellipse cx="20" cy="20" rx="19" ry="5" stroke="#9b59b6" stroke-width="1.5" fill="none" opacity="0.8"/>
+          <defs><radialGradient id="pn4" cx="35%" cy="35%"><stop offset="0%" stop-color="#c39bd3"/><stop offset="60%" stop-color="#5b2d8e"/><stop offset="100%" stop-color="#1a0a35"/></radialGradient></defs>
+        </svg>
+      </div>
+      <div class="nav-logo-text">Bristol<span>Planetarium</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="solar-system.html">Solar System</a></li>
+      <li><a href="saturn.html">Saturn</a></li>
+      <li><a href="mars.html">Mars</a></li>
+      <li><a href="mercury.html">Mercury</a></li>
+      <li><a href="earth.html">Earth</a></li>
+      <li><a href="jupiter.html">Jupiter</a></li>
+      <li><a href="venus.html">Venus</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page-wrapper" id="top">
+
+    <!-- ─── HERO ─── -->
+    <header class="planet-hero" aria-labelledby="mars-title">
+
+      <!-- Mars SVG sphere -->
+      <svg class="mars-badge" viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg"
+           aria-hidden="true" role="presentation">
+        <circle cx="190" cy="190" r="160" fill="url(#marsGrad)"/>
+        <!-- Surface markings -->
+        <ellipse cx="160" cy="170" rx="45" ry="22" fill="rgba(90,25,5,0.4)" transform="rotate(-20 160 170)"/>
+        <ellipse cx="230" cy="210" rx="35" ry="16" fill="rgba(90,25,5,0.3)" transform="rotate(15 230 210)"/>
+        <ellipse cx="190" cy="140" rx="28" ry="12" fill="rgba(120,40,10,0.35)" transform="rotate(-10 190 140)"/>
+        <!-- Polar ice cap -->
+        <ellipse cx="190" cy="55" rx="45" ry="18" fill="rgba(255,255,255,0.25)"/>
+        <!-- Shine -->
+        <circle cx="155" cy="148" r="30" fill="rgba(255,220,180,0.12)"/>
+        <defs>
+          <radialGradient id="marsGrad" cx="38%" cy="35%">
+            <stop offset="0%"   stop-color="#f4a07a"/>
+            <stop offset="35%"  stop-color="#e07040"/>
+            <stop offset="70%"  stop-color="#c1440e"/>
+            <stop offset="100%" stop-color="#5a1a05"/>
+          </radialGradient>
+        </defs>
+      </svg>
+
+      <div style="max-width:580px; text-align:left; position:relative; z-index:2; padding-top:2rem;">
+        <p class="hero-eyebrow" style="text-align:left;">Planet 04 · Rocky · Inner Planet</p>
+        <h1 class="hero-title" id="mars-title" style="font-size:clamp(3rem,10vw,6rem); text-align:left;">
+          <span style="color:var(--mars-pale);">Mars</span>
+        </h1>
+        <p class="hero-subtitle" style="text-align:left; color:var(--comet); max-width:460px;">
+          The Red Planet — a world of colossal volcanoes, deep canyons,
+          and the greatest dust storms in the Solar System.
+          Humanity's next giant leap is aimed right here.
+        </p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+          <span class="tag">Rocky Planet</span>
+          <span class="tag">2 Moons</span>
+          <span class="tag">Tallest Volcano</span>
+          <span class="tag">Future Human Destination</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── KEY FACTS ─── -->
+    <section class="section" aria-labelledby="mars-facts-title">
+      <div class="two-col reveal">
+        <div>
+          <p class="section-eyebrow">At a Glance</p>
+          <h2 class="section-title" id="mars-facts-title" style="text-align:left;">
+            Mars <span class="accent">Facts</span>
+          </h2>
+          <p style="color:var(--comet); line-height:1.9; margin:1rem 0 1.5rem;">
+            Mars is roughly half the size of Earth, with a day lasting just 37 minutes longer than ours.
+            Its thin atmosphere — 95% carbon dioxide — provides little protection from radiation
+            or temperature swings. Nights can plummet to −125°C even in summer.
+          </p>
+          <div class="highlight-box">
+            <table class="data-table" aria-label="Mars key statistics">
+              <thead><tr><th>Property</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Distance from Sun</td><td>228 million km avg</td></tr>
+                <tr><td>Equatorial Diameter</td><td>6,779 km</td></tr>
+                <tr><td>Mass</td><td>6.39 × 10²³ kg (10.7% Earth)</td></tr>
+                <tr><td>Gravity</td><td>3.72 m/s² (38% of Earth)</td></tr>
+                <tr><td>Length of Day</td><td>24 hours 37 minutes</td></tr>
+                <tr><td>Length of Year</td><td>687 Earth days</td></tr>
+                <tr><td>Atmosphere</td><td>CO₂ 95%, N₂ 2.6%, Ar 1.9%</td></tr>
+                <tr><td>Moons</td><td>Phobos &amp; Deimos</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="planet-figure reveal">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/1280px-OSIRIS_Mars_true_color.jpg"
+            alt="True-colour image of Mars captured by the Rosetta spacecraft, showing the planet's distinctive reddish surface with polar ice caps visible"
+            loading="lazy"
+          />
+          <figcaption>True-colour Mars photographed by ESA's Rosetta spacecraft. Credit: ESA/MPS/OSIRIS Team</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ─── SURFACE FEATURES ─── -->
+    <section class="section" aria-labelledby="features-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">The Landscape</p>
+        <h2 class="section-title" id="features-title">Mars Surface <span class="accent">Features</span></h2>
+        <p class="section-desc">Mars holds some of the most dramatic geological features in the entire Solar System.</p>
+      </div>
+      <div class="feature-grid reveal">
+        <div class="feature-card">
+          <p class="feature-icon">🌋</p>
+          <p class="feature-name">Olympus Mons</p>
+          <p class="feature-desc">The tallest volcano in the Solar System — 21.9 km high and 600 km wide. Three times taller than Mount Everest.</p>
+        </div>
+        <div class="feature-card">
+          <p class="feature-icon">🏔️</p>
+          <p class="feature-name">Valles Marineris</p>
+          <p class="feature-desc">A canyon system stretching 4,000 km — long enough to span the entire continental USA. Up to 7 km deep in places.</p>
+        </div>
+        <div class="feature-card">
+          <p class="feature-icon">❄️</p>
+          <p class="feature-name">Polar Ice Caps</p>
+          <p class="feature-desc">Both poles have permanent water-ice caps covered by seasonal dry ice (CO₂). Evidence suggests liquid water once flowed on the surface.</p>
+        </div>
+        <div class="feature-card">
+          <p class="feature-icon">🌪️</p>
+          <p class="feature-name">Global Dust Storms</p>
+          <p class="feature-desc">Mars experiences planet-wide dust storms that can last for months and block out the Sun, dropping temperatures even further.</p>
+        </div>
+        <div class="feature-card">
+          <p class="feature-icon">💥</p>
+          <p class="feature-name">Hellas Planitia</p>
+          <p class="feature-desc">The deepest impact crater in the Solar System — 7.2 km deep and 2,300 km across, created by a colossal asteroid billions of years ago.</p>
+        </div>
+        <div class="feature-card">
+          <p class="feature-icon">🌅</p>
+          <p class="feature-name">Sunset on Mars</p>
+          <p class="feature-desc">Mars sunsets are blue! Because fine dust particles scatter shorter wavelengths differently to Earth, the Martian sky glows blue around the Sun at dusk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── EXPLORATION TIMELINE ─── -->
+    <section class="section" aria-labelledby="explore-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Human Curiosity</p>
+        <h2 class="section-title" id="explore-title">Exploring <span class="accent">Mars</span></h2>
+        <p class="section-desc">Decades of robotic explorers have revealed Mars as never before.</p>
+      </div>
+      <div class="timeline reveal" aria-label="Mars exploration timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-content exp-card">
+            <h3>Mariner 4 — First Flyby</h3>
+            <p>NASA's Mariner 4 became the first spacecraft to provide close-up images of Mars, revealing a crater-covered, Moon-like surface and a very thin atmosphere.</p>
+          </div>
+          <div class="timeline-date"><span class="exp-year">1965</span></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content exp-card">
+            <h3>Viking 1 &amp; 2 — First Landers</h3>
+            <p>Twin landers became the first spacecraft to successfully land on Mars, sending back surface photos and conducting life-detection experiments (results were inconclusive).</p>
+          </div>
+          <div class="timeline-date"><span class="exp-year">1976</span></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content exp-card">
+            <h3>Sojourner — First Rover</h3>
+            <p>Part of the Mars Pathfinder mission, Sojourner was the first rover on Mars — a microwave-sized robot that spent 83 Martian days exploring the Ares Vallis region.</p>
+          </div>
+          <div class="timeline-date"><span class="exp-year">1997</span></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content exp-card">
+            <h3>Opportunity — Marathon Runner</h3>
+            <p>NASA's Opportunity rover operated for 15 years — far exceeding its 90-day design life — and covered over 45 km before a planet-wide dust storm ended its mission.</p>
+          </div>
+          <div class="timeline-date"><span class="exp-year">2004–2018</span></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content exp-card">
+            <h3>Curiosity — Ongoing Explorer</h3>
+            <p>Still active today, Curiosity has discovered that Mars once had all the conditions necessary for microbial life — finding organic molecules and evidence of ancient lakes.</p>
+          </div>
+          <div class="timeline-date"><span class="exp-year">2012–present</span></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-content exp-card">
+            <h3>Perseverance + Ingenuity</h3>
+            <p>The Perseverance rover (with helicopter Ingenuity aboard) landed in Jezero Crater to search for ancient life and collect rock samples for eventual return to Earth.</p>
+          </div>
+          <div class="timeline-date"><span class="exp-year">2021–present</span></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── VIDEO ─── -->
+    <section class="section" aria-labelledby="mars-vid-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">See Mars Up Close</p>
+        <h2 class="section-title" id="mars-vid-title">The <span class="accent">Mars Perseverance</span> Landing</h2>
+        <p class="section-desc">Watch NASA's Perseverance rover touchdown on Mars in real footage — one of the most remarkable videos ever captured in space exploration.</p>
+      </div>
+      <div class="video-container reveal">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/4czjS9h4Fpg?rel=0&modestbranding=1"
+          title="NASA Perseverance rover landing on Mars — real footage from onboard cameras"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- ─── QUIZ ─── -->
+    <section class="section" aria-labelledby="mars-quiz-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Test Your Knowledge</p>
+        <h2 class="section-title" id="mars-quiz-title">Mars <span class="accent">Quiz</span></h2>
+      </div>
+      <div class="quiz-box reveal" role="form" aria-label="Mars quiz">
+        <p class="quiz-question" id="mq-label">
+          🔴 How long is one Martian day (a "sol") compared to an Earth day?
+        </p>
+        <div class="quiz-options" role="group" aria-labelledby="mq-label">
+          <button class="quiz-btn" data-answer="wrong">
+            Exactly the same as Earth's 24-hour day
+          </button>
+          <button class="quiz-btn" data-answer="correct">
+            About 24 hours and 37 minutes
+          </button>
+          <button class="quiz-btn" data-answer="wrong">
+            About 48 hours — twice as long
+          </button>
+          <button class="quiz-btn" data-answer="wrong">
+            Only 12 hours
+          </button>
+        </div>
+        <div class="quiz-feedback"
+          data-correct="Exactly right! A Martian sol is 24 hours, 39 minutes and 35 seconds. This means NASA rover operations teams have to shift their schedules by 40 minutes every day to stay in sync with daylight on Mars!"
+          data-wrong="A Martian sol is 24 hours, 39 minutes and 35 seconds — only about 37 minutes longer than an Earth day. NASA rover teams must adjust their schedules daily to keep up with Martian daylight!"
+          aria-live="polite"
+        ></div>
+        <a href="about.html" class="btn btn-outline" style="margin-top:1.5rem; display:none;" class="quiz-next">
+          Learn About Our Planetarium →
+        </a>
+      </div>
+    </section>
+
+    <!-- ─── SURFACE PHOTO ─── -->
+    <section class="section" aria-labelledby="surface-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">From the Surface</p>
+        <h2 class="section-title" id="surface-title">What Mars <span class="accent">Looks Like</span></h2>
+      </div>
+      <div class="two-col reveal">
+        <figure class="planet-figure">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Mars_Valles_Marineris.jpeg/1280px-Mars_Valles_Marineris.jpeg"
+            alt="Viking orbiter mosaic showing the enormous Valles Marineris canyon system on Mars, stretching across much of the planet's face"
+            loading="lazy"
+          />
+          <figcaption>Valles Marineris canyon system photographed by Viking orbiters. Credit: NASA/USGS</figcaption>
+        </figure>
+        <div>
+          <p class="section-eyebrow" style="text-align:left;">Will Humans Visit Mars?</p>
+          <h3 style="font-family:var(--font-display); font-size:1.4rem; color:var(--white); margin-bottom:1rem; line-height:1.3;">
+            The Next Giant Leap
+          </h3>
+          <p style="color:var(--comet); line-height:1.9; margin-bottom:1rem;">
+            Mars is humanity's most ambitious next destination. NASA's Artemis programme is building
+            the experience needed at the Moon before a crewed Mars mission, targeting the late 2030s
+            or 2040s.
+          </p>
+          <p style="color:var(--comet); line-height:1.9; margin-bottom:1rem;">
+            The challenges are immense: a one-way trip takes 7–9 months, radiation exposure is serious,
+            and astronauts would need to be self-sufficient for years. But with Perseverance already
+            collecting soil samples for return to Earth, the groundwork is being laid right now.
+          </p>
+          <div class="fun-fact">
+            <p class="fun-fact-title">You on Mars!</p>
+            <p class="fun-fact-text">
+              If you weigh 60 kg on Earth, you'd weigh only about 22 kg on Mars —
+              because Martian gravity is just 38% of Earth's.
+              You could jump nearly 3 times as high!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="nav-logo-text" style="font-family:var(--font-display); font-size:0.9rem; color:var(--white);">Bristol Planetarium</p>
+        <p class="footer-tagline">Inspiring curiosity about the cosmos since 1992.</p>
+      </div>
+      <div><p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="solar-system.html">Solar System</a></li>
+          <li><a href="saturn.html">Saturn</a></li>
+          <li><a href="mars.html">Mars</a></li>
+        </ul>
+      </div>
+      <div><p class="footer-heading">Visit</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#tickets">Tickets</a></li>
+          <li><a href="about.html#schools">Schools</a></li>
+        </ul>
+      </div>
+      <div><p class="footer-heading">Planets</p>
+        <ul class="footer-links">
+          <li><a href="saturn.html">Saturn Guide</a></li>
+          <li><a href="mars.html">Mars Guide</a></li>
+          <li><a href="solar-system.html">All Planets</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Bristol Planetarium · Educational Charity</span>
+      <span>Mars · Fourth planet · 228 million km from the Sun</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

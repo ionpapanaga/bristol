@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Bristol Planetarium — our mission, team, school programmes, tickets, and visitor information." />
+  <title>About Us | Bristol Planetarium</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ── Team grid ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .team-card {
+      background: linear-gradient(135deg, rgba(26,10,53,0.8) 0%, rgba(13,6,32,0.9) 100%);
+      border: 1px solid rgba(91,45,142,0.3);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .team-card:hover {
+      border-color: var(--aurora);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 50px rgba(0,0,0,0.4);
+    }
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--stardust), var(--cosmos));
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 0 20px rgba(91,45,142,0.5);
+    }
+    .team-name { font-family: var(--font-display); font-size: 0.95rem; color: var(--white); }
+    .team-role { font-size: 0.78rem; color: var(--aurora); margin: 0.3rem 0 0.7rem; }
+    .team-bio  { font-size: 0.8rem; color: var(--comet); line-height: 1.6; }
+
+    /* ── Ticket cards ── */
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .ticket-card {
+      background: linear-gradient(135deg, rgba(26,10,53,0.9) 0%, rgba(13,6,32,0.95) 100%);
+      border: 1px solid rgba(91,45,142,0.35);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .ticket-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--stardust), var(--cyan));
+    }
+    .ticket-card.featured::before {
+      background: linear-gradient(90deg, var(--gold), var(--orange));
+    }
+    .ticket-card.featured {
+      border-color: rgba(255,215,0,0.4);
+      box-shadow: 0 0 40px rgba(255,215,0,0.1);
+    }
+    .ticket-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: var(--void);
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .ticket-type { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); margin-bottom: 0.3rem; }
+    .ticket-price {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--cyan);
+      line-height: 1;
+      margin: 1rem 0 0.3rem;
+    }
+    .ticket-price small { font-size: 1rem; color: var(--aurora); }
+    .ticket-desc { font-size: 0.82rem; color: var(--comet); margin-bottom: 1.5rem; }
+    .ticket-features { list-style: none; text-align: left; margin-bottom: 1.5rem; }
+    .ticket-features li {
+      font-size: 0.82rem;
+      color: var(--comet);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(91,45,142,0.15);
+    }
+    .ticket-features li::before { content: '✓ '; color: var(--cyan); }
+
+    /* ── Visit info ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .info-item {
+      background: rgba(26,10,53,0.6);
+      border: 1px solid rgba(91,45,142,0.25);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .info-icon { font-size: 2rem; margin-bottom: 0.7rem; }
+    .info-label { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--aurora); margin-bottom: 0.5rem; text-transform: uppercase; }
+    .info-value { font-size: 0.9rem; color: var(--starlight); line-height: 1.6; }
+
+    /* ── Schools section ── */
+    .schools-banner {
+      background: linear-gradient(135deg, rgba(0,229,255,0.08) 0%, rgba(91,45,142,0.2) 100%);
+      border: 1px solid rgba(0,229,255,0.2);
+      border-radius: 20px;
+      padding: 3rem;
+    }
+
+    /* ── Contact form ── */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--aurora);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      background: rgba(26,10,53,0.7);
+      border: 1px solid rgba(91,45,142,0.4);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      color: var(--starlight);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--aurora);
+      box-shadow: 0 0 0 3px rgba(155,89,182,0.2);
+    }
+    .form-textarea { min-height: 120px; resize: vertical; }
+    .form-select option { background: var(--deep-space); }
+    #form-success {
+      display: none;
+      background: rgba(0,200,100,0.15);
+      border: 1px solid #00c864;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      color: #00c864;
+      margin-top: 1rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      animation: fadeUp 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="star-field" aria-hidden="true"></div>
+
+  <!-- ════ NAV ════ -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <a class="nav-logo" href="index.html" aria-label="Bristol Planetarium home">
+      <div class="nav-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="10" fill="url(#pn5)"/>
+          <ellipse cx="20" cy="20" rx="19" ry="5" stroke="#9b59b6" stroke-width="1.5" fill="none" opacity="0.8"/>
+          <defs><radialGradient id="pn5" cx="35%" cy="35%"><stop offset="0%" stop-color="#c39bd3"/><stop offset="60%" stop-color="#5b2d8e"/><stop offset="100%" stop-color="#1a0a35"/></radialGradient></defs>
+        </svg>
+      </div>
+      <div class="nav-logo-text">Bristol<span>Planetarium</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="solar-system.html">Solar System</a></li>
+      <li><a href="saturn.html">Saturn</a></li>
+      <li><a href="mars.html">Mars</a></li>
+      <li><a href="mercury.html">Mercury</a></li>
+      <li><a href="earth.html">Earth</a></li>
+      <li><a href="jupiter.html">Jupiter</a></li>
+      <li><a href="venus.html">Venus</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page-wrapper" id="top">
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" style="min-height:50vh;" aria-labelledby="about-title">
+      <p class="hero-eyebrow">Bristol · Since 1992</p>
+      <h1 class="hero-title" id="about-title">
+        <span class="line-1">About</span><br>
+        <span class="line-2">Our Planetarium</span>
+      </h1>
+      <p class="hero-subtitle">
+        We believe the universe belongs to everyone.
+        Our mission is to make space science accessible, exciting, and fun
+        — whatever your age, background, or experience.
+      </p>
+    </section>
+
+    <!-- ─── OUR MISSION ─── -->
+    <section class="section" aria-labelledby="mission-title">
+      <div class="two-col reveal">
+        <div>
+          <p class="section-eyebrow">Our Mission</p>
+          <h2 class="section-title" id="mission-title" style="text-align:left;">
+            Space is for <span class="accent">Everyone</span>
+          </h2>
+          <p style="color:var(--comet); line-height:1.9; margin:1rem 0;">
+            Founded in 1992, Bristol Planetarium has welcomed over two million visitors
+            through its doors. We're an educational charity committed to opening up the
+            wonders of the universe to people of all ages, from all walks of life.
+          </p>
+          <p style="color:var(--comet); line-height:1.9; margin-bottom:1rem;">
+            We offer immersive dome shows, interactive exhibits, school workshops, and
+            public star-gazing evenings. We work hard to ensure that science and
+            exploration never feel like they're "not for you" — because they absolutely are.
+          </p>
+          <p style="color:var(--comet); line-height:1.9; margin-bottom:1.5rem;">
+            Our programmes have won multiple awards for inclusive science education, and
+            we partner with schools across the South West to bring curriculum-aligned
+            space content directly to pupils who might never otherwise experience it.
+          </p>
+          <a href="#schools" class="btn btn-outline">Schools &amp; Education →</a>
+        </div>
+        <figure class="planet-figure reveal">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/The_Blue_Marble%2C_AS17-148-22727.jpg/330px-The_Blue_Marble%2C_AS17-148-22727.jpg"
+            alt="The famous 'Blue Marble' photograph of Earth taken by Apollo 17 astronauts in 1972, showing the whole planet against the black of space"
+            loading="lazy"
+          />
+          <figcaption>The "Blue Marble" — Earth photographed by Apollo 17, 1972. Credit: NASA</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ─── TEAM ─── -->
+    <section class="section" aria-labelledby="team-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">The People</p>
+        <h2 class="section-title" id="team-title">Meet the <span class="accent">Team</span></h2>
+        <p class="section-desc">Scientists, educators and enthusiasts united by a love of the cosmos.</p>
+      </div>
+      <div class="team-grid reveal">
+        <div class="team-card">
+          <div class="team-avatar" aria-hidden="true">🔭</div>
+          <p class="team-name">Dr Sarah Holden</p>
+          <p class="team-role">Director &amp; Astrophysicist</p>
+          <p class="team-bio">Former research scientist at ESA with a passion for making space science approachable for all ages.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" aria-hidden="true">🪐</div>
+          <p class="team-name">Marcus Osei</p>
+          <p class="team-role">Head of Education</p>
+          <p class="team-bio">Develops our award-winning school programmes and outreach work across the South West.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" aria-hidden="true">🌌</div>
+          <p class="team-name">Dr Priya Sharma</p>
+          <p class="team-role">Resident Cosmologist</p>
+          <p class="team-bio">Specialist in dark matter and galaxy formation, and host of our popular monthly public lectures.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" aria-hidden="true">🚀</div>
+          <p class="team-name">Jamie Thornton</p>
+          <p class="team-role">Dome Show Producer</p>
+          <p class="team-bio">Creates our stunning immersive dome experiences, blending real NASA footage with dazzling visuals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SCHOOLS ─── -->
+    <section class="section" id="schools" aria-labelledby="schools-title">
+      <div class="schools-banner reveal">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center;">
+          <div>
+            <p class="section-eyebrow" style="text-align:left;">Education Programmes</p>
+            <h2 class="section-title" id="schools-title" style="text-align:left;">For <span class="accent">Schools</span></h2>
+            <p style="color:var(--comet); line-height:1.9; margin:1rem 0;">
+              We offer curriculum-linked workshops, dome shows, and interactive sessions
+              for children from Key Stage 1 through A-Level. Every programme is designed
+              to inspire curiosity and build confidence in science.
+            </p>
+            <ul style="list-style:none; margin-bottom:1.5rem;">
+              <li style="color:var(--comet); padding:0.4rem 0; font-size:0.9rem;">🌟 KS1 &amp; KS2: Our Wonderful Solar System</li>
+              <li style="color:var(--comet); padding:0.4rem 0; font-size:0.9rem;">🌟 KS3: Stars, Galaxies &amp; the Scale of the Universe</li>
+              <li style="color:var(--comet); padding:0.4rem 0; font-size:0.9rem;">🌟 KS4 &amp; KS5: Astrophysics &amp; Space Exploration</li>
+              <li style="color:var(--comet); padding:0.4rem 0; font-size:0.9rem;">🌟 SEND-friendly sessions available for all ages</li>
+              <li style="color:var(--comet); padding:0.4rem 0; font-size:0.9rem;">🌟 Free outreach visits for qualifying schools</li>
+            </ul>
+            <a href="#contact" class="btn btn-primary">Book a School Visit</a>
+          </div>
+          <div>
+            <div class="fun-fact" style="margin:0;">
+              <p class="fun-fact-title">Why Space in Schools?</p>
+              <p class="fun-fact-text">
+                Research consistently shows that space topics are among the most effective
+                hooks for engaging young people in STEM subjects. A child who catches the
+                space bug rarely loses it — and the skills they develop (critical thinking,
+                mathematical reasoning, curiosity) last a lifetime.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TICKETS ─── -->
+    <section class="section" id="tickets" aria-labelledby="tickets-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Visit Us</p>
+        <h2 class="section-title" id="tickets-title">Tickets &amp; <span class="accent">Admission</span></h2>
+        <p class="section-desc">All prices include entry to our exhibits and one dome show. Concessions available.</p>
+      </div>
+      <div class="ticket-grid reveal">
+
+        <div class="ticket-card">
+          <p class="ticket-type">Child</p>
+          <p class="ticket-price">£<small>8</small></p>
+          <p class="ticket-desc">Ages 5–15. Under-5s are free.</p>
+          <ul class="ticket-features">
+            <li>Full exhibit access</li>
+            <li>One dome show</li>
+            <li>Activity booklet included</li>
+            <li>Gift shop discount</li>
+          </ul>
+        </div>
+
+        <div class="ticket-card featured">
+          <p class="ticket-badge">Most Popular</p>
+          <p class="ticket-type">Adult</p>
+          <p class="ticket-price">£<small>14</small></p>
+          <p class="ticket-desc">Ages 16–64.</p>
+          <ul class="ticket-features">
+            <li>Full exhibit access</li>
+            <li>One dome show</li>
+            <li>Evening events access</li>
+            <li>Gift shop discount</li>
+          </ul>
+        </div>
+
+        <div class="ticket-card">
+          <p class="ticket-type">Concession</p>
+          <p class="ticket-price">£<small>10</small></p>
+          <p class="ticket-desc">Students, over-65s, unwaged.</p>
+          <ul class="ticket-features">
+            <li>Full exhibit access</li>
+            <li>One dome show</li>
+            <li>Evening events access</li>
+            <li>Gift shop discount</li>
+          </ul>
+        </div>
+
+        <div class="ticket-card">
+          <p class="ticket-type">Family</p>
+          <p class="ticket-price">£<small>38</small></p>
+          <p class="ticket-desc">2 adults + up to 3 children.</p>
+          <ul class="ticket-features">
+            <li>Full exhibit access</li>
+            <li>Dome shows for all</li>
+            <li>Priority booking</li>
+            <li>Family activity trail</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── VISIT INFO ─── -->
+    <section class="section" aria-labelledby="visit-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Plan Your Visit</p>
+        <h2 class="section-title" id="visit-title">Getting <span class="accent">Here</span></h2>
+      </div>
+      <div class="info-grid reveal">
+        <div class="info-item">
+          <p class="info-icon">📍</p>
+          <p class="info-label">Address</p>
+          <p class="info-value">Anchor Road, Harbourside<br>Bristol, BS1 5DB</p>
+        </div>
+        <div class="info-item">
+          <p class="info-icon">🕒</p>
+          <p class="info-label">Opening Hours</p>
+          <p class="info-value">Mon–Fri: 10:00–17:00<br>Sat–Sun: 09:30–18:00<br>Evening events vary</p>
+        </div>
+        <div class="info-item">
+          <p class="info-icon">🚌</p>
+          <p class="info-label">Public Transport</p>
+          <p class="info-value">Bus routes 8, 8A, 9<br>Bristol Temple Meads: 15 min walk<br>Cycle rack available</p>
+        </div>
+        <div class="info-item">
+          <p class="info-icon">♿</p>
+          <p class="info-label">Accessibility</p>
+          <p class="info-value">Fully wheelchair accessible<br>BSL-interpreted shows<br>Large-print guides available</p>
+        </div>
+        <div class="info-item">
+          <p class="info-icon">🍽️</p>
+          <p class="info-label">Café &amp; Shop</p>
+          <p class="info-value">Cosmos Café open daily<br>Space-themed gift shop<br>Picnic area available</p>
+        </div>
+        <div class="info-item">
+          <p class="info-icon">📸</p>
+          <p class="info-label">Photography</p>
+          <p class="info-value">Permitted in all areas<br>No flash in dome shows<br>Tag us: @BristolPlanetarium</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT FORM ─── -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Get in Touch</p>
+        <h2 class="section-title" id="contact-title">Contact <span class="accent">Us</span></h2>
+        <p class="section-desc">Questions about visiting, schools bookings, or press enquiries? We'd love to hear from you.</p>
+      </div>
+
+      <div class="contact-form reveal" aria-label="Contact form">
+        <div class="form-group">
+          <label for="cf-name" class="form-label">Your Name</label>
+          <input type="text" id="cf-name" class="form-input" placeholder="e.g. Jane Smith" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="cf-email" class="form-label">Email Address</label>
+          <input type="email" id="cf-email" class="form-input" placeholder="e.g. jane@example.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label for="cf-type" class="form-label">Enquiry Type</label>
+          <select id="cf-type" class="form-select form-input">
+            <option value="">-- Select a topic --</option>
+            <option value="general">General Enquiry</option>
+            <option value="schools">Schools &amp; Education</option>
+            <option value="tickets">Tickets &amp; Booking</option>
+            <option value="events">Events &amp; Stargazing Nights</option>
+            <option value="press">Press &amp; Media</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="cf-message" class="form-label">Message</label>
+          <textarea id="cf-message" class="form-textarea" placeholder="Tell us how we can help..."></textarea>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="submitContactForm()">
+          Send Message 🚀
+        </button>
+        <div id="form-success" role="alert" aria-live="polite">
+          ✓ Thank you! Your message has been received. We'll be in touch within 2 working days.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="nav-logo-text" style="font-family:var(--font-display); font-size:0.9rem; color:var(--white);">Bristol Planetarium</p>
+        <p class="footer-tagline">Inspiring curiosity about the cosmos since 1992. Based in Bristol, UK.</p>
+      </div>
+      <div><p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="solar-system.html">Solar System</a></li>
+          <li><a href="saturn.html">Saturn</a></li>
+          <li><a href="mars.html">Mars</a></li>
+        </ul>
+      </div>
+      <div><p class="footer-heading">Visit</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#schools">Schools</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div><p class="footer-heading">Planets</p>
+        <ul class="footer-links">
+          <li><a href="saturn.html">Saturn Guide</a></li>
+          <li><a href="mars.html">Mars Guide</a></li>
+          <li><a href="solar-system.html">All Planets</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Bristol Planetarium · Educational Charity No. 1092847</span>
+      <span>Bristol · Harbourside · BS1 5DB</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* ── Contact form demo (no backend) ── */
+    function submitContactForm() {
+      const name    = document.getElementById('cf-name').value.trim();
+      const email   = document.getElementById('cf-email').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+      const success = document.getElementById('form-success');
+
+      /* Basic validation */
+      if (!name || !email || !message) {
+        alert('Please fill in your name, email and message before sending.');
+        return;
+      }
+      if (!email.includes('@') || !email.includes('.')) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      /* Show success message */
+      success.style.display = 'block';
+      /* Disable button to prevent duplicate sends */
+      document.querySelector('.contact-form .btn').disabled = true;
+      document.querySelector('.contact-form .btn').style.opacity = '0.5';
+    }
+  </script>
+</body>
+</html>

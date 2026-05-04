@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover Saturn — the ringed gas giant. Facts, photos, videos and an interactive quiz from Bristol Planetarium." />
+  <title>Saturn | Bristol Planetarium</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ── Saturn-specific colour tweaks ── */
+    :root {
+      --planet-col:  #e4d191;
+      --planet-dim:  #b8a44a;
+      --planet-dark: #6b5a20;
+    }
+
+    .planet-hero {
+      background: radial-gradient(ellipse at 60% 40%,
+        rgba(228,209,145,0.12) 0%,
+        rgba(91,45,142,0.1) 40%,
+        transparent 70%);
+    }
+
+    /* Rotating Saturn SVG */
+    .saturn-vis {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(200px, 35vw, 420px);
+      animation: float 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Atmosphere composition bars */
+    .atmo-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .atmo-item {}
+    .atmo-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--comet);
+      margin-bottom: 0.3rem;
+      font-family: var(--font-mono);
+    }
+    .atmo-track {
+      height: 8px;
+      background: rgba(91,45,142,0.25);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+    .atmo-bar {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, var(--stardust), var(--cyan));
+    }
+
+    /* Moon cards */
+    .moon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .moon-card {
+      background: rgba(26,10,53,0.7);
+      border: 1px solid rgba(91,45,142,0.3);
+      border-radius: 12px;
+      padding: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    .moon-card:hover {
+      border-color: var(--aurora);
+      background: rgba(45,16,96,0.5);
+      transform: translateY(-4px);
+    }
+    .moon-name { font-family: var(--font-display); font-size: 0.9rem; color: var(--white); margin-bottom: 0.3rem; }
+    .moon-fact { font-size: 0.78rem; color: var(--comet); line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <div class="star-field" aria-hidden="true"></div>
+
+  <!-- ════ NAV ════ -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <a class="nav-logo" href="index.html" aria-label="Bristol Planetarium home">
+      <div class="nav-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="10" fill="url(#pn3)"/>
+          <ellipse cx="20" cy="20" rx="19" ry="5" stroke="#9b59b6" stroke-width="1.5" fill="none" opacity="0.8"/>
+          <defs><radialGradient id="pn3" cx="35%" cy="35%"><stop offset="0%" stop-color="#c39bd3"/><stop offset="60%" stop-color="#5b2d8e"/><stop offset="100%" stop-color="#1a0a35"/></radialGradient></defs>
+        </svg>
+      </div>
+      <div class="nav-logo-text">Bristol<span>Planetarium</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="solar-system.html">Solar System</a></li>
+      <li><a href="saturn.html">Saturn</a></li>
+      <li><a href="mars.html">Mars</a></li>
+      <li><a href="mercury.html">Mercury</a></li>
+      <li><a href="earth.html">Earth</a></li>
+      <li><a href="jupiter.html">Jupiter</a></li>
+      <li><a href="venus.html">Venus</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main class="page-wrapper" id="top">
+
+    <!-- ─── PLANET HERO ─── -->
+    <header class="planet-hero" aria-labelledby="saturn-title">
+
+      <!-- Decorative Saturn SVG (right side) -->
+      <svg class="saturn-vis" viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg"
+           aria-hidden="true" role="presentation">
+        <!-- Rings (behind planet) -->
+        <ellipse cx="210" cy="165" rx="185" ry="35" fill="none" stroke="#e4d191" stroke-width="14" opacity="0.25"/>
+        <ellipse cx="210" cy="165" rx="160" ry="28" fill="none" stroke="#c8b56a" stroke-width="10" opacity="0.35"/>
+        <ellipse cx="210" cy="165" rx="135" ry="22" fill="none" stroke="#e4d191" stroke-width="7" opacity="0.4"/>
+        <!-- Saturn body -->
+        <circle cx="210" cy="165" r="80" fill="url(#saturnBody)"/>
+        <!-- Belt lines -->
+        <ellipse cx="210" cy="148" rx="79" ry="7" fill="rgba(180,150,60,0.35)" clip-path="url(#satClip)"/>
+        <ellipse cx="210" cy="165" rx="80" ry="5" fill="rgba(120,95,30,0.25)" clip-path="url(#satClip)"/>
+        <ellipse cx="210" cy="180" rx="79" ry="7" fill="rgba(180,150,60,0.3)" clip-path="url(#satClip)"/>
+        <!-- Rings front -->
+        <ellipse cx="210" cy="165" rx="185" ry="35" fill="none" stroke="#e4d191" stroke-width="14" opacity="0.15" style="clip-path: inset(50% 0 0 0)"/>
+        <ellipse cx="210" cy="165" rx="135" ry="22" fill="none" stroke="#e4d191" stroke-width="7" opacity="0.3" style="clip-path: inset(50% 0 0 0)"/>
+        <!-- Shine -->
+        <circle cx="183" cy="138" r="22" fill="rgba(255,248,200,0.12)"/>
+        <defs>
+          <radialGradient id="saturnBody" cx="38%" cy="35%">
+            <stop offset="0%" stop-color="#f5e8a0"/>
+            <stop offset="40%" stop-color="#e4d191"/>
+            <stop offset="75%" stop-color="#c8a846"/>
+            <stop offset="100%" stop-color="#7a6020"/>
+          </radialGradient>
+          <clipPath id="satClip"><circle cx="210" cy="165" r="80"/></clipPath>
+        </defs>
+      </svg>
+
+      <div style="max-width:600px; text-align:left; position:relative; z-index:2; padding-top:2rem;">
+        <p class="hero-eyebrow" style="text-align:left;">Planet 06 · Gas Giant</p>
+        <h1 class="hero-title" id="saturn-title" style="font-size: clamp(3rem, 10vw, 6rem); text-align:left;">
+          <span class="line-1">Saturn</span>
+        </h1>
+        <p class="hero-subtitle" style="text-align:left; color:var(--comet); max-width:480px;">
+          The jewel of the Solar System — adorned with a breathtaking ring
+          system spanning 282,000 km, and host to 146 known moons.
+        </p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+          <span class="tag">Gas Giant</span>
+          <span class="tag">146 Moons</span>
+          <span class="tag">Spectacular Rings</span>
+          <span class="tag">Density &lt; Water</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── KEY FACTS ─── -->
+    <section class="section" aria-labelledby="sat-facts-title">
+      <div class="two-col reveal">
+        <div>
+          <p class="section-eyebrow">At a Glance</p>
+          <h2 class="section-title" id="sat-facts-title" style="text-align:left;">
+            Saturn <span class="accent">Facts</span>
+          </h2>
+          <p style="color:var(--comet); margin:1rem 0 1.5rem; line-height:1.9;">
+            Saturn is the sixth planet from the Sun and the second largest in the Solar System.
+            Like Jupiter, it's a gas giant — mostly hydrogen and helium — with no solid surface
+            to stand on. Yet it's the undisputed beauty of the Solar System, its iconic rings
+            visible even through a small backyard telescope.
+          </p>
+          <div class="highlight-box">
+            <table class="data-table" aria-label="Saturn key statistics">
+              <thead>
+                <tr><th>Property</th><th>Value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Distance from Sun</td><td>1.43 billion km avg</td></tr>
+                <tr><td>Equatorial Diameter</td><td>116,460 km</td></tr>
+                <tr><td>Mass</td><td>5.68 × 10²⁶ kg</td></tr>
+                <tr><td>Gravity</td><td>10.44 m/s² (1.07× Earth)</td></tr>
+                <tr><td>Length of Day</td><td>10 hours 42 minutes</td></tr>
+                <tr><td>Length of Year</td><td>29.4 Earth years</td></tr>
+                <tr><td>Axial Tilt</td><td>26.7°</td></tr>
+                <tr><td>Known Moons</td><td>146</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- Photo -->
+        <figure class="planet-figure reveal">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Saturn_during_Equinox.jpg/1280px-Saturn_during_Equinox.jpg"
+            alt="Cassini spacecraft photograph of Saturn showing the planet's creamy gold banded atmosphere and its famous ring system stretching across the image"
+            loading="lazy"
+          />
+          <figcaption>Saturn photographed by NASA's Cassini spacecraft during equinox. Credit: NASA/JPL-Caltech/Space Science Institute</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ─── THE RINGS ─── -->
+    <section class="section" aria-labelledby="rings-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Saturn's Rings</p>
+        <h2 class="section-title" id="rings-title">The Most Famous <span class="accent">Rings</span> in the Universe</h2>
+      </div>
+      <div class="two-col reverse reveal">
+        <figure class="planet-figure">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Saturn_ring_spokes_PIA09095.jpg/1280px-Saturn_ring_spokes_PIA09095.jpg"
+            alt="Close-up of Saturn's B ring taken by Cassini, showing dark spokes and intricate banding patterns"
+            loading="lazy"
+          />
+          <figcaption>Close-up of Saturn's B ring showing mysterious "spokes". Credit: NASA/JPL/Space Science Institute</figcaption>
+        </figure>
+        <div>
+          <p style="color:var(--comet); line-height:1.9; margin-bottom:1rem;">
+            Saturn's rings are composed of billions of particles of ice and rock, ranging in size
+            from tiny grains to chunks as large as houses. They're divided into seven main groups
+            labelled A through G, spanning about 282,000 km from edge to edge — yet they're
+            only about 10–100 metres thick. If you scaled Saturn to the size of a basketball,
+            the rings would be thinner than a sheet of paper.
+          </p>
+
+          <div class="fun-fact">
+            <p class="fun-fact-title">Fun Fact!</p>
+            <p class="fun-fact-text">
+              Saturn's rings are thought to be relatively young — perhaps only 100 million years old.
+              That means dinosaurs on Earth existed at a time when Saturn may have had no rings at all!
+              They'll eventually spiral inward and disappear.
+            </p>
+          </div>
+
+          <p style="color:var(--comet); line-height:1.9; margin-top:1rem;">
+            The rings also cast dramatic shadows onto Saturn's surface, and during equinox
+            (twice each Saturnian year) the rings align edge-on with the Sun, nearly vanishing
+            from our view through telescopes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ATMOSPHERE ─── -->
+    <section class="section" aria-labelledby="atmo-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Composition</p>
+        <h2 class="section-title" id="atmo-title">Saturn's <span class="accent">Atmosphere</span></h2>
+      </div>
+      <div class="two-col reveal">
+        <div>
+          <p style="color:var(--comet); line-height:1.9; margin-bottom:1.5rem;">
+            Like all gas giants, Saturn is made almost entirely of hydrogen and helium.
+            Deep inside, extreme pressure compresses hydrogen into a strange liquid metallic form,
+            which generates the planet's powerful magnetic field — 578 times stronger than Earth's.
+          </p>
+          <ul class="atmo-list" aria-label="Saturn's atmospheric composition">
+            <li class="atmo-item">
+              <div class="atmo-label"><span>Hydrogen (H₂)</span><span>96.3%</span></div>
+              <div class="atmo-track"><div class="atmo-bar" data-width="96" style="background: linear-gradient(90deg, #5b2d8e, #e4d191);"></div></div>
+            </li>
+            <li class="atmo-item">
+              <div class="atmo-label"><span>Helium (He)</span><span>3.25%</span></div>
+              <div class="atmo-track"><div class="atmo-bar" data-width="3" style="background: linear-gradient(90deg, #5b2d8e, #00e5ff);"></div></div>
+            </li>
+            <li class="atmo-item">
+              <div class="atmo-label"><span>Methane, Ammonia &amp; others</span><span>0.45%</span></div>
+              <div class="atmo-track"><div class="atmo-bar" data-width="1" style="background: linear-gradient(90deg, #5b2d8e, #ff6b9d);"></div></div>
+            </li>
+          </ul>
+          <p style="color:var(--comet); line-height:1.9; margin-top:1.5rem;">
+            Saturn's winds are ferocious — reaching <strong style="color:var(--starlight)">1,800 km/h</strong>
+            near the equator, far faster than Jupiter's. Every 30 years or so, a massive storm
+            called the <em>Great White Spot</em> erupts and encircles the entire planet.
+          </p>
+        </div>
+        <figure class="planet-figure">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Saturn_-_November_2_2020.jpg/1200px-Saturn_-_November_2_2020.jpg"
+            alt="Hubble Space Telescope image of Saturn showing its banded atmosphere and complete ring system"
+            loading="lazy"
+          />
+          <figcaption>Saturn imaged by the Hubble Space Telescope. Credit: NASA, ESA, A. Simon (Goddard Space Flight Center)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ─── MOONS ─── -->
+    <section class="section" aria-labelledby="moons-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">146 Known Moons</p>
+        <h2 class="section-title" id="moons-title">Saturn's <span class="accent">Moons</span></h2>
+        <p class="section-desc">Some of the most fascinating worlds in the Solar System orbit Saturn.</p>
+      </div>
+      <div class="moon-grid reveal">
+        <div class="moon-card">
+          <p class="moon-name">Titan 🟠</p>
+          <p class="moon-fact">The largest moon, with a thick nitrogen atmosphere and lakes of liquid methane. Bigger than the planet Mercury!</p>
+        </div>
+        <div class="moon-card">
+          <p class="moon-name">Enceladus 💧</p>
+          <p class="moon-fact">Shoots enormous geysers of water ice into space from a warm subsurface ocean — making it a prime candidate for extraterrestrial life.</p>
+        </div>
+        <div class="moon-card">
+          <p class="moon-name">Mimas 🌑</p>
+          <p class="moon-fact">The "Death Star moon" — its enormous Herschel Crater gives it a striking resemblance to the Star Wars spacecraft.</p>
+        </div>
+        <div class="moon-card">
+          <p class="moon-name">Iapetus ⚫</p>
+          <p class="moon-fact">Strikingly two-toned: one hemisphere is jet black, the other bright white. A ridge running along its equator makes it look like a walnut.</p>
+        </div>
+        <div class="moon-card">
+          <p class="moon-name">Rhea ❄️</p>
+          <p class="moon-fact">Saturn's second-largest moon, made mostly of water ice with a small rocky core. May have a tenuous oxygen atmosphere.</p>
+        </div>
+        <div class="moon-card">
+          <p class="moon-name">Pan 🥟</p>
+          <p class="moon-fact">A tiny moon that orbits inside the Encke Gap of Saturn's rings. Its equatorial ridge makes it look exactly like a flying saucer — or a ravioli!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CASSINI VIDEO ─── -->
+    <section class="section" aria-labelledby="cassini-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Mission: Cassini–Huygens</p>
+        <h2 class="section-title" id="cassini-title">The Greatest <span class="accent">Saturn Mission</span></h2>
+        <p class="section-desc">
+          NASA's Cassini probe spent 13 years orbiting Saturn before its deliberate
+          plunge into the planet in 2017. Here's a highlights reel.
+        </p>
+      </div>
+      <div class="video-container reveal">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/xrGAQCq9BMU?rel=0&modestbranding=1"
+          title="NASA Cassini mission highlights — 13 years orbiting Saturn"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- ─── QUIZ ─── -->
+    <section class="section" aria-labelledby="quiz-title">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Test Yourself</p>
+        <h2 class="section-title" id="quiz-title">Saturn <span class="accent">Quiz</span></h2>
+        <p class="section-desc">Think you know Saturn? Let's find out!</p>
+      </div>
+
+      <div class="quiz-box reveal" role="form" aria-label="Saturn quiz">
+        <p class="quiz-question" id="q-label">
+          🪐 Saturn is the only planet in the Solar System that could float on water — but why?
+        </p>
+        <div class="quiz-options" role="group" aria-labelledby="q-label">
+          <button class="quiz-btn" data-answer="wrong">
+            Its core is made of lightweight foam
+          </button>
+          <button class="quiz-btn" data-answer="correct">
+            Its average density is less than that of water
+          </button>
+          <button class="quiz-btn" data-answer="wrong">
+            It's hollow inside
+          </button>
+          <button class="quiz-btn" data-answer="wrong">
+            It's mostly hot air (literally)
+          </button>
+        </div>
+        <div class="quiz-feedback"
+          data-correct="Saturn's mean density is only 687 kg/m³ — water is 1,000 kg/m³. Though it's enormous, it's so gaseous that it would (theoretically!) float in a vast enough ocean."
+          data-wrong="Saturn's average density (687 kg/m³) is less than water (1,000 kg/m³) because it's mostly hydrogen and helium gas — making it the least dense planet in the Solar System."
+          aria-live="polite"
+        ></div>
+        <a href="mars.html" class="btn btn-outline" style="margin-top: 1.5rem; display:none;" class="quiz-next">
+          Next: Explore Mars →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════ FOOTER ════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="nav-logo-text" style="font-family:var(--font-display); font-size:0.9rem; color:var(--white);">Bristol Planetarium</p>
+        <p class="footer-tagline">Inspiring curiosity about the cosmos since 1992.</p>
+      </div>
+      <div><p class="footer-heading">Explore</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="solar-system.html">Solar System</a></li>
+          <li><a href="saturn.html">Saturn</a></li>
+          <li><a href="mars.html">Mars</a></li>
+        </ul>
+      </div>
+      <div><p class="footer-heading">Visit</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#tickets">Tickets</a></li>
+          <li><a href="about.html#schools">Schools</a></li>
+        </ul>
+      </div>
+      <div><p class="footer-heading">Planets</p>
+        <ul class="footer-links">
+          <li><a href="saturn.html">Saturn Guide</a></li>
+          <li><a href="mars.html">Mars Guide</a></li>
+          <li><a href="solar-system.html">All Planets</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Bristol Planetarium · Educational Charity</span>
+      <span>Saturn · Sixth planet · 1.43 billion km from the Sun</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

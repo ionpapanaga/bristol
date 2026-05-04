@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Explore Jupiter — the largest planet. Storms, moons, and mysteries." />
+  <title>Jupiter | Bristol Planetarium</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root {
+      --jupiter-light:#e0b27a;
+      --jupiter-mid:#c88b3a;
+      --jupiter-dark:#7a4a1c;
+    }
+
+    .planet-hero {
+      background: radial-gradient(ellipse at 60% 40%,
+        rgba(200,139,58,0.2) 0%,
+        rgba(91,45,142,0.1) 50%,
+        transparent 75%);
+    }
+
+    .jupiter-vis {
+      position:absolute;
+      right:6%;
+      top:50%;
+      transform:translateY(-50%);
+      width:clamp(220px,35vw,420px);
+      animation:float 7s ease-in-out infinite;
+      pointer-events:none;
+    }
+
+    .exp-card {
+      background: linear-gradient(135deg, rgba(26,10,53,0.7), rgba(13,6,32,0.9));
+      border: 1px solid rgba(91,45,142,0.3);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .exp-year {
+      color: var(--jupiter-mid);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="star-field"></div>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="10" fill="url(#pn2)"/>
+        <ellipse cx="20" cy="20" rx="19" ry="5"
+          stroke="#9b59b6" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <defs>
+          <radialGradient id="pn2">
+            <stop offset="0%" stop-color="#c39bd3"/>
+            <stop offset="60%" stop-color="#5b2d8e"/>
+            <stop offset="100%" stop-color="#1a0a35"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="nav-logo-text">Bristol<span>Planetarium</span></div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="solar-system.html">Solar System</a></li>
+    <li><a href="saturn.html">Saturn</a></li>
+    <li><a href="mars.html">Mars</a></li>
+    <li><a href="mercury.html">Mercury</a></li>
+    <li><a href="earth.html">Earth</a></li>
+    <li><a href="jupiter.html">Jupiter</a></li>
+    <li><a href="venus.html">Venus</a></li>
+    <li><a href="about.html">About Us</a></li>
+  </ul>
+
+  <button class="nav-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<main class="page-wrapper">
+
+<!-- HERO -->
+<header class="planet-hero">
+
+<svg class="jupiter-vis" viewBox="0 0 380 380">
+  <circle cx="190" cy="190" r="160" fill="url(#jGrad)"/>
+  <ellipse cx="190" cy="150" rx="150" ry="12" fill="rgba(255,255,255,0.25)"/>
+  <ellipse cx="190" cy="190" rx="150" ry="10" fill="rgba(200,150,100,0.3)"/>
+  <ellipse cx="190" cy="230" rx="150" ry="12" fill="rgba(255,255,255,0.2)"/>
+  <defs>
+    <radialGradient id="jGrad">
+      <stop offset="0%" stop-color="#e0b27a"/>
+      <stop offset="60%" stop-color="#c88b3a"/>
+      <stop offset="100%" stop-color="#7a4a1c"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<div style="max-width:600px;">
+  <p class="hero-eyebrow">Planet 05 · Gas Giant</p>
+  <h1 class="hero-title">Jupiter</h1>
+  <p class="hero-subtitle">
+    The largest planet — a colossal world of storms, clouds,
+    and powerful gravity shaping the Solar System.
+  </p>
+
+  <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+    <span class="tag">Gas Giant</span>
+    <span class="tag">95+ Moons</span>
+    <span class="tag">Great Red Spot</span>
+    <span class="tag">Strongest Gravity</span>
+  </div>
+</div>
+
+</header>
+
+<!-- FACTS -->
+<section class="section">
+<div class="two-col">
+
+<div>
+<p class="section-eyebrow">At a Glance</p>
+<h2 class="section-title">Jupiter <span class="accent">Facts</span></h2>
+
+<p style="color:var(--comet); line-height:1.9;">
+Jupiter is the largest planet in the Solar System — so big that all other
+planets could fit inside it. It acts as a gravitational shield,
+protecting inner planets from comets and asteroids.
+</p>
+
+<div class="highlight-box">
+<table class="data-table">
+<tr><td>Distance from Sun</td><td>778 million km</td></tr>
+<tr><td>Diameter</td><td>139,820 km</td></tr>
+<tr><td>Mass</td><td>1.9 × 10²⁷ kg</td></tr>
+<tr><td>Gravity</td><td>24.8 m/s²</td></tr>
+<tr><td>Day</td><td>9.9 hours</td></tr>
+<tr><td>Year</td><td>12 Earth years</td></tr>
+<tr><td>Atmosphere</td><td>Hydrogen & Helium</td></tr>
+<tr><td>Moons</td><td>95+</td></tr>
+</table>
+</div>
+</div>
+
+<figure class="planet-figure">
+<img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg">
+<figcaption>Jupiter with its Great Red Spot</figcaption>
+</figure>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+<div class="section-header">
+<p class="section-eyebrow">Atmosphere</p>
+<h2 class="section-title">Jupiter <span class="accent">Features</span></h2>
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<p class="feature-icon">🌪️</p>
+<p class="feature-name">Great Red Spot</p>
+<p class="feature-desc">A storm larger than Earth lasting 300+ years.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">☁️</p>
+<p class="feature-name">Cloud Bands</p>
+<p class="feature-desc">Powerful jet streams create colorful stripes.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">⚡</p>
+<p class="feature-name">Lightning</p>
+<p class="feature-desc">Lightning is 1000× stronger than Earth's.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">🧲</p>
+<p class="feature-name">Magnetic Field</p>
+<p class="feature-desc">Strongest of all planets.</p>
+</div>
+
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section">
+<div class="section-header">
+<p class="section-eyebrow">Exploration</p>
+<h2 class="section-title">Exploring <span class="accent">Jupiter</span></h2>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="exp-card">
+<h3>Pioneer 10</h3>
+<p>First spacecraft to visit Jupiter.</p>
+</div>
+<div class="timeline-date"><span class="exp-year">1973</span></div>
+</div>
+
+<div class="timeline-item">
+<div class="exp-card">
+<h3>Galileo Orbiter</h3>
+<p>Studied Jupiter and its moons.</p>
+</div>
+<div class="timeline-date"><span class="exp-year">1995</span></div>
+</div>
+
+<div class="timeline-item">
+<div class="exp-card">
+<h3>Juno Mission</h3>
+<p>Currently studying Jupiter’s atmosphere.</p>
+</div>
+<div class="timeline-date"><span class="exp-year">2016–present</span></div>
+</div>
+
+</div>
+</section>
+
+<!-- VIDEO -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Jupiter Exploration</h2>
+</div>
+
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/PtkqwslbLY8"></iframe>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Jupiter Quiz</h2>
+</div>
+
+<div class="quiz-box">
+<p class="quiz-question">
+🪐 What is Jupiter’s most famous storm?
+</p>
+
+<div class="quiz-options">
+<button class="quiz-btn" data-answer="correct">Great Red Spot</button>
+<button class="quiz-btn" data-answer="wrong">Blue Storm</button>
+<button class="quiz-btn" data-answer="wrong">Solar Wind</button>
+</div>
+
+<div class="quiz-feedback"
+data-correct="Correct! The Great Red Spot is a giant storm."
+data-wrong="Not quite! It’s the Great Red Spot.">
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+<div class="footer-grid">
+<div>
+<p class="nav-logo-text">Bristol Planetarium</p>
+<p class="footer-tagline">Exploring the universe since 1992</p>
+</div>
+
+<div>
+<p class="footer-heading">Explore</p>
+<ul class="footer-links">
+<li><a href="solar-system.html">Solar System</a></li>
+<li><a href="mars.html">Mars</a></li>
+<li><a href="saturn.html">Saturn</a></li>
+</ul>
+</div>
+
+<div>
+<p class="footer-heading">Visit</p>
+<ul class="footer-links">
+<li><a href="about.html">About Us</a></li>
+</ul>
+</div>
+</div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

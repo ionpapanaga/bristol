@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Earth — our home planet. Facts, features, history, and life on Earth." />
+  <title>Earth | Bristol Planetarium</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    :root {
+      --earth-blue: #4b9cd3;
+      --earth-green: #2ecc71;
+    }
+
+    .planet-hero {
+      background: radial-gradient(ellipse at 60% 40%,
+        rgba(75,156,211,0.15) 0%,
+        rgba(46,204,113,0.1) 50%,
+        transparent 75%);
+    }
+
+    .earth-vis {
+      position: absolute;
+      right: 6%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(200px, 35vw, 420px);
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="star-field" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a class="nav-logo" href="index.html">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="10" fill="url(#pn1)"/>
+        <ellipse cx="20" cy="20" rx="19" ry="5"
+          stroke="#9b59b6" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <defs>
+          <radialGradient id="pn1">
+            <stop offset="0%" stop-color="#c39bd3"/>
+            <stop offset="60%" stop-color="#5b2d8e"/>
+            <stop offset="100%" stop-color="#1a0a35"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="nav-logo-text">Bristol<span>Planetarium</span></div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="solar-system.html">Solar System</a></li>
+    <li><a href="saturn.html">Saturn</a></li>
+    <li><a href="mars.html">Mars</a></li>
+    <li><a href="mercury.html">Mercury</a></li>
+    <li><a href="earth.html">Earth</a></li>
+    <li><a href="jupiter.html">Jupiter</a></li>
+    <li><a href="venus.html">Venus</a></li>
+    <li><a href="about.html">About Us</a></li>
+  </ul>
+
+  <button class="nav-toggle"><span></span><span></span><span></span></button>
+</nav>
+
+<main class="page-wrapper">
+
+<!-- HERO -->
+<header class="planet-hero">
+
+  <!-- Earth SVG -->
+  <svg class="earth-vis" viewBox="0 0 380 380">
+    <circle cx="190" cy="190" r="160" fill="#4b9cd3"/>
+    <path d="M120 200 Q180 120 260 180 T300 250" fill="#2ecc71"/>
+    <path d="M140 260 Q220 300 280 240" fill="#2ecc71"/>
+    <circle cx="150" cy="150" r="30" fill="rgba(255,255,255,0.1)"/>
+  </svg>
+
+  <div style="max-width:600px;">
+    <p class="hero-eyebrow">Planet 03 · Life-bearing World</p>
+    <h1 class="hero-title">Earth</h1>
+    <p class="hero-subtitle">
+      Our home — the only known planet to support life, with vast oceans,
+      a breathable atmosphere, and incredible biodiversity.
+    </p>
+
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem;">
+      <span class="tag">Rocky Planet</span>
+      <span class="tag">1 Moon</span>
+      <span class="tag">Liquid Water</span>
+      <span class="tag">Life</span>
+    </div>
+  </div>
+
+</header>
+
+<!-- FACTS -->
+<section class="section">
+<div class="two-col">
+
+<div>
+<p class="section-eyebrow">At a Glance</p>
+<h2 class="section-title">Earth <span class="accent">Facts</span></h2>
+
+<p style="color:var(--comet); line-height:1.9;">
+Earth formed about 4.5 billion years ago and is the only planet known
+to harbour life. Its unique combination of water, atmosphere,
+and distance from the Sun makes it perfectly habitable.
+</p>
+
+<div class="highlight-box">
+<table class="data-table">
+<tr><td>Distance from Sun</td><td>150 million km</td></tr>
+<tr><td>Diameter</td><td>12,742 km</td></tr>
+<tr><td>Mass</td><td>5.97 × 10²⁴ kg</td></tr>
+<tr><td>Gravity</td><td>9.8 m/s²</td></tr>
+<tr><td>Day</td><td>24 hours</td></tr>
+<tr><td>Year</td><td>365 days</td></tr>
+<tr><td>Atmosphere</td><td>N₂ 78%, O₂ 21%</td></tr>
+<tr><td>Moons</td><td>1 (Moon)</td></tr>
+</table>
+</div>
+</div>
+
+<figure class="planet-figure">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg">
+<figcaption>Earth from space — Apollo 17</figcaption>
+</figure>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section">
+<div class="section-header">
+<p class="section-eyebrow">The Planet</p>
+<h2 class="section-title">Earth <span class="accent">Features</span></h2>
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<p class="feature-icon">🌊</p>
+<p class="feature-name">Oceans</p>
+<p class="feature-desc">71% of Earth is covered in water — essential for life.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">🌍</p>
+<p class="feature-name">Plate Tectonics</p>
+<p class="feature-desc">Earth's crust moves and reshapes continents.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">🌿</p>
+<p class="feature-name">Life</p>
+<p class="feature-desc">Millions of species inhabit Earth.</p>
+</div>
+
+<div class="feature-card">
+<p class="feature-icon">🛡️</p>
+<p class="feature-name">Magnetic Field</p>
+<p class="feature-desc">Protects from harmful solar radiation.</p>
+</div>
+
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Exploring <span class="accent">Earth</span></h2>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<p>First photo of Earth from space</p>
+<span>1946</span>
+</div>
+
+<div class="timeline-item">
+<p>Apollo 11 — humans view Earth from Moon</p>
+<span>1969</span>
+</div>
+
+<div class="timeline-item">
+<p>International Space Station</p>
+<span>1998–present</span>
+</div>
+
+</div>
+</section>
+
+<!-- VIDEO -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Earth from Space</h2>
+</div>
+
+<div class="video-container">
+<iframe src="https://www.youtube.com/embed/GOAEIMx39-w"></iframe>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="section">
+<div class="section-header">
+<h2 class="section-title">Earth Quiz</h2>
+</div>
+
+<div class="quiz-box">
+<p class="quiz-question">
+🌍 What percentage of Earth is covered by water?
+</p>
+
+<div class="quiz-options">
+<button class="quiz-btn" data-answer="wrong">50%</button>
+<button class="quiz-btn" data-answer="correct">71%</button>
+<button class="quiz-btn" data-answer="wrong">90%</button>
+</div>
+
+<div class="quiz-feedback"
+data-correct="Correct! About 71% of Earth's surface is water."
+data-wrong="Not quite! The correct answer is 71%.">
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="nav-logo-text">Bristol Planetarium</p>
+      <p class="footer-tagline">Exploring the universe since 1992</p>
+    </div>
+
+    <div>
+      <p class="footer-heading">Explore</p>
+      <ul class="footer-links">
+        <li><a href="solar-system.html">Solar System</a></li>
+        <li><a href="mars.html">Mars</a></li>
+        <li><a href="saturn.html">Saturn</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="footer-heading">Visit</p>
+      <ul class="footer-links">
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
